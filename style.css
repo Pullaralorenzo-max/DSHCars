@@ -1,0 +1,730 @@
+/* ==========================================================================
+   PARTIE 1 : COULEURS, BASES ET BARRE DE NAVIGATION
+   ========================================================================== */
+
+
+/* ==========================================================================
+   STYLISATION DE LA GRILLE DE CONTACT ET DU FORMULAIRE DE DEVIS
+   ========================================================================== */
+
+.contact-devis-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 35px;
+    align-items: start;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.devis-form-box,
+.devis-calendar-box {
+    background: var(--panel-bg);
+    border: 1px solid var(--panel-border);
+    border-radius: 12px;
+    padding: 30px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+}
+
+.devis-form-box {
+    border-top: 4px solid var(--it-red);
+}
+
+.devis-calendar-box {
+    border-top: 4px solid var(--it-green);
+}
+
+.box-title {
+    font-size: 1.3rem;
+    font-weight: 800;
+    margin-bottom: 25px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.it-modern-form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.form-row-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.it-modern-form label {
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--text-muted);
+}
+
+.it-modern-form input,
+.it-modern-form textarea {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--panel-border);
+    border-radius: 6px;
+    padding: 12px 16px;
+    color: var(--it-white);
+    font-family: inherit;
+    font-size: 0.95rem;
+    transition: all 0.3s var(--speed-transition);
+    width: 100%;
+}
+
+.it-modern-form input:focus,
+.it-modern-form textarea:focus {
+    outline: none;
+    background: rgba(255, 255, 255, 0.06);
+    border-color: var(--it-red);
+    box-shadow: 0 0 12px rgba(205, 33, 42, 0.2);
+}
+
+.it-modern-form textarea {
+    height: 110px;
+    resize: none;
+}
+
+.calendly-container-inner {
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+
+/* Version responsive pour tablettes et smartphones */
+
+@media (max-width: 968px) {
+    .contact-devis-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+    .form-row-2 {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+    .devis-form-box,
+    .devis-calendar-box {
+        padding: 20px;
+    }
+}
+
+:root {
+    --it-green: #008C45;
+    --it-white: #F4F5F0;
+    --it-red: #CD212A;
+    --dark-matte: #0a0a0a;
+    --panel-bg: rgba(255, 255, 255, 0.02);
+    --panel-border: rgba(255, 255, 255, 0.07);
+    --text-muted: #8e8e93;
+    --speed-transition: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+}
+
+body {
+    background-color: var(--dark-matte);
+    color: var(--it-white);
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    overflow-x: hidden;
+    line-height: 1.5;
+}
+
+.ambient-glow {
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: -1;
+    filter: blur(140px);
+    opacity: 0.35;
+}
+
+.glow-1 {
+    top: -10px;
+    left: -5%;
+    background: var(--it-green);
+}
+
+.glow-2 {
+    top: 50%;
+    right: -5%;
+    background: var(--it-red);
+}
+
+.main-header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: rgba(10, 10, 10, 0.75);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--panel-border);
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 16px 20px;
+}
+
+.logo a {
+    text-decoration: none;
+}
+
+.logo-text {
+    font-size: 1.35rem;
+    font-weight: 900;
+    color: var(--it-white);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    border-left: 4px solid var(--it-green);
+    border-right: 4px solid var(--it-red);
+    padding: 0 10px;
+}
+
+.nav-links {
+    display: flex;
+    gap: 28px;
+    list-style: none;
+}
+
+.nav-links a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 600;
+    transition: color 0.3s var(--speed-transition);
+}
+
+.nav-links a:hover {
+    color: var(--it-white);
+}
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.icon-action-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 6px;
+    background: var(--panel-bg);
+    border: 1px solid var(--panel-border);
+    color: var(--it-white);
+    text-decoration: none;
+    transition: all 0.3s var(--speed-transition);
+}
+
+.icon-action-btn:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+.phone-btn {
+    color: var(--it-green);
+    font-size: 1.1rem;
+}
+
+
+/* ==========================================================================
+   PARTIE 2 : SECTION ACCUEIL, BOUTONS ET À PROPOS
+   ========================================================================== */
+
+.hero-variant {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 90px 20px;
+}
+
+.hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    align-items: center;
+}
+
+.hero-badge {
+    display: inline-block;
+    color: var(--it-green);
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+}
+
+.hero-text-block h1 {
+    font-size: 3.2rem;
+    font-weight: 900;
+    line-height: 1.15;
+    margin-bottom: 25px;
+    font-style: italic;
+    background: linear-gradient(180deg, #ffffff 0%, #a1a1a6 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.hero-p {
+    color: var(--text-muted);
+    font-size: 1.15rem;
+    line-height: 1.6;
+    margin-bottom: 35px;
+}
+
+.hero-cta-group {
+    display: flex;
+    gap: 15px;
+}
+
+.btn-primary,
+.btn-secondary {
+    display: inline-block;
+    padding: 15px 32px;
+    border-radius: 5px;
+    font-weight: 700;
+    text-decoration: none;
+    font-size: 0.95rem;
+    transition: all 0.3s var(--speed-transition);
+    text-align: center;
+}
+
+.btn-primary {
+    background-color: var(--it-red);
+    color: #fff;
+    border: 1px solid transparent;
+}
+
+.btn-primary:hover {
+    background-color: transparent;
+    border-color: var(--it-red);
+    box-shadow: 0 0 25px rgba(205, 33, 42, 0.4);
+}
+
+.btn-secondary {
+    background-color: transparent;
+    color: var(--it-white);
+    border: 1px solid var(--panel-border);
+}
+
+.btn-secondary:hover {
+    background-color: rgba(255, 255, 255, 0.05);
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+.image-overlay-card {
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--panel-border);
+    box-shadow: 0 35px 70px -15px rgba(0, 0, 0, 0.9);
+}
+
+.image-overlay-card img {
+    width: 100%;
+    height: 400px;
+    display: block;
+    object-fit: cover;
+}
+
+.trust-bar {
+    max-width: 1200px;
+    margin: 0 auto 80px auto;
+    background: linear-gradient(90deg, rgba(0, 140, 69, 0.04) 0%, rgba(205, 33, 42, 0.04) 100%);
+    border: 1px solid var(--panel-border);
+    border-radius: 8px;
+    padding: 30px;
+    display: flex;
+    justify-content: space-around;
+    text-align: center;
+}
+
+.trust-item strong {
+    display: block;
+    font-size: 1.9rem;
+    font-weight: 900;
+    margin-bottom: 5px;
+}
+
+.trust-item:nth-child(1) strong {
+    color: var(--it-green);
+}
+
+.trust-item:nth-child(2) strong {
+    color: var(--it-white);
+}
+
+.trust-item:nth-child(3) strong {
+    color: var(--it-red);
+}
+
+.trust-item span {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    letter-spacing: 1.5px;
+}
+
+.about-variant {
+    max-width: 1200px;
+    margin: 0 auto 90px auto;
+    padding: 0 20px;
+}
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+}
+
+.about-img-box {
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid var(--panel-border);
+}
+
+.about-img-box img {
+    width: 100%;
+    height: 380px;
+    object-fit: cover;
+    display: block;
+}
+
+.section-tag {
+    color: var(--it-green);
+    font-size: 0.8rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 2.5px;
+}
+
+.about-text-box h2 {
+    font-size: 2.4rem;
+    font-weight: 900;
+    margin: 10px 0 20px 0;
+}
+
+.about-text-box h2 span {
+    color: var(--it-red);
+}
+
+.about-text-box p {
+    color: #b3b3b3;
+    font-size: 1.05rem;
+    line-height: 1.8;
+}
+
+
+/* ==========================================================================
+   PARTIE 3 : GRILLE DES VOITURES, SERVICES ET LOGICIEL CALENDLY
+   ========================================================================== */
+
+.showroom-section {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 60px 20px;
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.section-header .section-tag {
+    color: var(--it-red);
+}
+
+.section-header h2 {
+    font-size: 2.6rem;
+    font-weight: 900;
+    margin: 8px 0;
+}
+
+.section-header p {
+    color: var(--text-muted);
+    font-size: 1.05rem;
+}
+
+.modern-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 25px;
+}
+
+.modern-card {
+    background: var(--panel-bg);
+    border: 1px solid var(--panel-border);
+    border-radius: 8px;
+    overflow: hidden;
+    transition: transform 0.4s var(--speed-transition), border-color 0.4s var(--speed-transition);
+}
+
+.modern-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(255, 255, 255, 0.18);
+}
+
+.card-img-wrapper {
+    position: relative;
+    padding-top: 60%;
+    background: #121212;
+}
+
+.card-img-wrapper img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.card-body {
+    padding: 22px;
+}
+
+.card-body h3 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.specs {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    margin-bottom: 25px;
+}
+
+.card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid var(--panel-border);
+    padding-top: 15px;
+}
+
+.price {
+    font-weight: 800;
+    color: var(--it-green);
+    font-size: 1.15rem;
+}
+
+.btn-card {
+    background: transparent;
+    border: 1px solid var(--it-white);
+    color: var(--it-white);
+    padding: 8px 18px;
+    border-radius: 4px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.btn-card:hover {
+    background: var(--it-white);
+    color: var(--dark-matte);
+}
+
+.services-variant {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 60px 20px;
+}
+
+.services-modern-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.service-row-card {
+    background: var(--panel-bg);
+    border: 1px solid var(--panel-border);
+    border-left: 4px solid var(--it-green);
+    border-radius: 0 6px 6px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 22px;
+    transition: border-color 0.3s;
+}
+
+.service-row-card:hover {
+    border-color: rgba(255, 255, 255, 0.15);
+}
+
+.service-row-card img {
+    width: 65px;
+    height: 65px;
+    object-fit: cover;
+    border-radius: 4px;
+}
+
+.srv-info {
+    flex: 1;
+    margin: 0 30px;
+}
+
+.srv-info h3 {
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.srv-info p {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+.srv-price {
+    font-weight: 800;
+    font-size: 1.3rem;
+    color: var(--it-white);
+}
+
+.calendly-container {
+    max-width: 900px;
+    margin: 0 auto;
+    background: #0a0a0a;
+    border: 1px solid var(--panel-border);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
+}
+
+@media (max-width: 968px) {
+    .hero-grid,
+    .about-grid {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+    .hero-text-block h1 {
+        font-size: 2.4rem;
+    }
+    .nav-links {
+        display: none;
+    }
+    .trust-bar {
+        flex-direction: column;
+        gap: 20px;
+    }
+}
+
+
+/* ==========================================================================
+   STYLISATION DU FORMULAIRE UNIQUE ET COMPATIBILITÉ BOUTON FLOTTANT
+   ========================================================================== */
+
+.devis-form-box {
+    background: var(--panel-bg);
+    border: 1px solid var(--panel-border);
+    border-radius: 12px;
+    padding: 30px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+    border-top: 4px solid var(--it-red);
+}
+
+.box-title {
+    font-size: 1.3rem;
+    font-weight: 800;
+    margin-bottom: 25px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.it-modern-form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.form-row-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.it-modern-form label {
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--text-muted);
+}
+
+.it-modern-form input,
+.it-modern-form textarea {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--panel-border);
+    border-radius: 6px;
+    padding: 12px 16px;
+    color: var(--it-white);
+    font-family: inherit;
+    font-size: 0.95rem;
+    transition: all 0.3s var(--speed-transition);
+    width: 100%;
+}
+
+.it-modern-form input:focus,
+.it-modern-form textarea:focus {
+    outline: none;
+    background: rgba(255, 255, 255, 0.06);
+    border-color: var(--it-red);
+    box-shadow: 0 0 12px rgba(205, 33, 42, 0.2);
+}
+
+.it-modern-form textarea {
+    height: 120px;
+    resize: none;
+}
+
+
+/* Force le bouton flottant officiel de Calendly à s'aligner proprement sur mobile */
+
+.calendly-badge-widget {
+    right: 20px !important;
+    bottom: 20px !important;
+    z-index: 999999 !important;
+}
+
+@media (max-width: 768px) {
+    .form-row-2 {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+    .devis-form-box {
+        padding: 20px;
+    }
+}
